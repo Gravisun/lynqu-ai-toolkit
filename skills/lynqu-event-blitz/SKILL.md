@@ -43,7 +43,13 @@ Skipping this is the expensive mistake. Do it even the night before.
    **`organization_user_id`** (not the user id). `list-team-members` returns both.
 7. **Capture route**: `list-capture-forms` and set up a capture form for the
    booth iPad or QR code. `get-capture-form-stats` later tells you which route
-   actually worked.
+   actually worked. One **`create-tracking-link`** per printed QR, ad or
+   newsletter (`preset`: print_qr, meta_ads, google_ads, linkedin_ads,
+   newsletter, organic_social) lets `list-tracking-links` say afterwards which
+   of them brought the leads and the won deals. Booth games
+   (`get-campaign-games`, `update-campaign-games`) are an optional draw that
+   captures through the same form; switching them on needs the Campaign Games
+   add-on, so skip cleanly on `ADDON_REQUIRED`.
 8. **Pipeline**: decide now whether event leads go to their own board
    (`list-lead-pipelines`, `get-pipeline-stages`). Event leads mixed into
    outbound are indistinguishable within a week.
@@ -55,8 +61,10 @@ Skipping this is the expensive mistake. Do it even the night before.
     `event_id`: the recap template the morning after, pricing or a booking link
     a few days on, up to five steps. `enabled: false` until the org's postal
     address is on file and the copy is approved; `update-followup-trigger`
-    switches it on. Writing it before the show is what makes the 48-hour
-    window hold without anyone remembering to send
+    switches it on. Before it does, `test-followup-trigger` on a test lead
+    shows each step and its send time, with nothing sent. Writing it before the
+    show is what makes the 48-hour window hold without anyone remembering to
+    send
 
 ## Phase 2: During the event
 
@@ -106,8 +114,12 @@ one on day ten, and it isn't close.
 - **`get-followup-performance`** with the campaign's `campaign_id`: whether the
   post-event emails got replies and meetings. Trust a reply rate only on 20 or
   more delivered emails, and only while `replies_tracked` is true
-- **`update-campaign`** if the real spend differs from the budget set in Phase
-  1, after a yes. Cost per qualified lead is only as honest as that number
+- **`list-campaign-expenses`**: what the show really cost (stand, travel,
+  print, games). Missing costs go in with **`manage-campaign-expense`**, after a
+  yes, and **`update-campaign`** fixes a budget that was wrong. Cost per
+  qualified lead is only as honest as these numbers
+- **`list-tracking-links`**: leads, won deals and won value per QR code, ad or
+  newsletter, and the campaign's leads by channel
 - **`get-segment-performance`** when event leads are a segment (`list-segments`;
   propose `create-segment` on `event_id` if not): event against everyone else
   on win rate, hours to first response and reply rate, with the rows adding up.

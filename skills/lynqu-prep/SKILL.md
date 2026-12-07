@@ -193,7 +193,7 @@ Stage {x}, {n} days · score {n} · value {x} · last touch {when, what}
 > "/lynqu prep my 2pm"
 
 The run: finds a 14:00 Europe/Dublin demo with Acme · reads the server brief ·
-spots two open contact points from three weeks ago, one being a pricing breakdown
+spots two open tasks from three weeks ago, one being a pricing breakdown
 that was never sent · sees the proposal document was opened four times, twice by
 someone not on the invite · identifies that new viewer as the likely economic
 buyer, unmapped · builds a demo agenda around the two features their booking

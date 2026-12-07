@@ -82,6 +82,15 @@ afterwards (`attach-leads-to-event`), which also runs the event's sequences.
 - **NFC devices**: physical cards, tags and fobs. Each one points at a digital
   card and can be handed to a teammate without rewriting the tag.
 
+## Spreadsheet import
+
+Any CSV or Excel layout can become leads, deals, contacts or companies. Lynqu
+finds the table and proposes where each column goes; every row is matched
+against your records and waits for a decision (create, link or skip) before
+anything is written; and a commit can be undone for 24 hours. Leads from an
+import arrive quietly: no follow-ups, sequences or automation start for them.
+Managers and admins can import by default.
+
 ## Follow-ups
 
 Emails to leads go out from **follow-up templates**: HTML-purified, with
@@ -90,9 +99,11 @@ unsubscribe header, the org's sender identity). A **sequence** is a follow-up
 trigger with up to five timed steps, one running per lead. It fires when a lead
 reaches a stage, crosses a score or matches a predicate, can be scoped to an
 event or a segment, and re-arms after a cooldown. The assistant can create and
-edit sequences (`create-followup-trigger`, `update-followup-trigger`); pausing,
-resuming and deleting one stay in the app, and an enabled sequence needs the
-org's postal address on file.
+edit, pause and delete sequences (`create-followup-trigger`,
+`update-followup-trigger`, `update-followup-trigger-status`,
+`delete-followup-trigger`), and `test-followup-trigger` previews what one lead
+would receive, and when, without sending anything. An enabled sequence needs
+the org's postal address on file.
 
 - **Team and personal.** Team templates and sequences belong to the org; saving
   one needs the follow-ups permission (admins by default). Every member can also
