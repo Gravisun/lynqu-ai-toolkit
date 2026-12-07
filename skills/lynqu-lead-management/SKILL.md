@@ -39,10 +39,10 @@ manager needs the shape of the problem, not a running commentary of edits.
 | Check | How to spot it | Why it matters |
 |-------|----------------|----------------|
 | **Stalled** | Days in current stage > 2× the board's median | The main source of forecast error |
-| **Untouched** | No activity and no completed contact point since creation | Leads that were captured and abandoned |
+| **Untouched** | No activity and no completed task since creation | Leads that were captured and abandoned |
 | **Orphaned** | Assigned to a removed or suspended member | Nobody is working these, and nobody knows |
 | **Duplicates** | `list-lead-duplicates` | Splits history and double-counts value |
-| **Taskless** | Open lead, no open contact point | An open lead with no next step is a wish |
+| **Taskless** | Open lead, no open task | An open lead with no next step is a wish |
 | **Miscategorized** | Won/lost leads still sitting in an open stage | Silently inflates the pipeline |
 
 Quantify each: *"41 stalled (median 9 days, these are 30+), 12 orphaned from
@@ -112,7 +112,9 @@ A one-off cleanup decays in a month. Before you finish:
   event, a tag. One definition then serves as a list filter, a sequence or
   automation audience and a row in `get-segment-performance`. At most 20 per
   org; `update-segment` replaces the whole definition; `delete-segment` is
-  refused while anything live targets it
+  refused while anything live targets it. Reports count each lead in the FIRST
+  segment it matches, so a narrow segment belongs above a broad one:
+  `reorder-segments` takes every segment id once, after a yes
 - Where the org has the workflow automation add-on, propose an
   `create-automation-rule` for the recurring cases: auto-task on stage entry,
   auto-flag on inactivity. Propose; don't create silently. Rules fire on

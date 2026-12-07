@@ -10,7 +10,7 @@ Open-source [Claude Skills](https://docs.claude.com/en/docs/agents-and-tools/age
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Skills](https://img.shields.io/badge/skills-17-7C3AED.svg)](skills)
-[![MCP tools](https://img.shields.io/badge/MCP%20tools-171%2B10-7C3AED.svg)](docs/mcp/tool-catalog.md)
+[![MCP tools](https://img.shields.io/badge/MCP%20tools-197%2B10-7C3AED.svg)](docs/mcp/tool-catalog.md)
 [![MCP](https://img.shields.io/badge/Model%20Context%20Protocol-ready-1f1147.svg)](https://modelcontextprotocol.io)
 
 <br/>
@@ -283,7 +283,7 @@ lynqu-ai-toolkit/
 │   ├── mcp/
 │   │   ├── connect.md           # Connect each client (Claude · ChatGPT · Codex · Cursor · VS Code)
 │   │   ├── authentication.md    # OAuth 2.1 flow + plan tiers, explained
-│   │   ├── tool-catalog.md      # All 171 org tools + 10 personal tools, by category
+│   │   ├── tool-catalog.md      # All 197 org tools + 10 personal tools, by category
 │   │   └── troubleshooting.md   # Common connection errors and fixes
 │   └── client-configs/          # Copy-paste config snippets per client
 ├── skills/                      # The 17 Lynqu Agent Skills

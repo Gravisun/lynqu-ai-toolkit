@@ -3,6 +3,47 @@
 All notable changes to the Lynqu AI Toolkit are documented here. The format is
 based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.6.0] - 2026-12-07
+
+### Added
+- **26 tools the server gained since 1.5.0** (organization 171 → **197**),
+  checked name for name against the live server:
+  - Spreadsheet import, a new catalog section: `start-import`, `get-import`,
+    `update-import-structure`, `stage-import`, `list-import-rows`,
+    `decide-import-row`, `commit-import`, `undo-import`, `discard-import`.
+  - Sequences and templates: `list-followup-triggers`, `get-followup-trigger`,
+    `test-followup-trigger` (a dry run against one lead, nothing sent),
+    `update-followup-trigger-status` (pause or resume),
+    `delete-followup-trigger`, `get-followup-template`,
+    `update-followup-template`, `delete-followup-template`.
+  - Campaigns: `create-tracking-link` and `list-tracking-links` (UTM links per
+    ad, post or printed QR, with the leads and won deals each produced),
+    `list-inbound-sources` (website and ad lead forms),
+    `get-campaign-games` and `update-campaign-games` (booth games),
+    `list-campaign-expenses` and `manage-campaign-expense`.
+  - Also `reorder-segments` and `get-analytics-summary`.
+
+### Changed
+- **`lynqu-lead-capture`** sends a spreadsheet, or a list longer than about 50
+  rows, through the import: matched before anything is written, ambiguous rows
+  decided with the user, committed on a yes, and undoable for 24 hours.
+- **`lynqu-sales-followup`** tests a sequence on real leads before switching it
+  on, and can now pause, resume or delete a sequence and read, edit or archive
+  a template, each after a yes.
+- **`lynqu-event-blitz`** makes a tracking link per QR code, ad and newsletter,
+  offers booth games, and reports real cost from the campaign's expenses.
+- **`lynqu-pipeline-report`** reads the org totals and each campaign's
+  expenses and tracking links.
+- **`lynqu-lead-management`** puts narrow segments above broad ones with
+  `reorder-segments`.
+- Tasks are called tasks everywhere in the skills' prose. The tool ids keep the
+  older `contact-point` wording, and the server now titles them "List lead
+  tasks", "Add a lead task" and so on.
+
+### Fixed
+- The catalog, `docs/concepts.md` and `lynqu-sales-followup` said pausing,
+  resuming and deleting a sequence stay in the app. They have tools now.
+
 ## [1.5.0] - 2026-10-26
 
 ### Added

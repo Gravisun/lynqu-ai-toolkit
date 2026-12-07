@@ -59,7 +59,7 @@ Two clean-ups belong here, before any pricing, and each needs its own yes:
 
 The most expensive failure in this skill is a clean quote for the wrong thing.
 
-Read the notes and contact points for what was agreed: how many seats, which
+Read the notes and tasks for what was agreed: how many seats, which
 modules, what term, when it starts. Where the record is ambiguous, **ask**. One
 question now beats a revision cycle and a credibility hit later.
 

@@ -32,9 +32,11 @@ Pull broad first, then drill only where something looks wrong.
 |--------|-------------------|
 | `get-org-summary` | The shape: counts by stage, activity, campaigns |
 | `get-dashboard-summary` | Headline numbers, pre-aggregated |
+| `get-analytics-summary` | Org totals for the window (leads, card views, contact saves, meetings booked) beside the period before (analytics add-on or Event Pass) |
 | `list-leads` (by stage, updated window) | Movement and staleness. The raw material |
 | `get-forecast` | Weighted pipeline by forecast category (manager+) |
 | `list-campaigns` + `get-campaign` | Spend against return |
+| `list-campaign-expenses` + `list-tracking-links` | What a campaign really cost, and which ad, QR code or newsletter brought its leads and won deals |
 | `get-event-portfolio` | Cross-event roll-up: leads, pipeline, won, cost |
 | `list-events` | What's live and what's closing |
 | `get-team-performance` / `get-employee-performance` | Per-rep (add-on gated) |

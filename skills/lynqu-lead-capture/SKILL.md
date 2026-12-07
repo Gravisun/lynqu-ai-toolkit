@@ -26,6 +26,33 @@ problem, not solved it.
 > turns them into well-formed leads. If the user has photos, point them at the
 > app to scan, then bring the results here.
 
+## A spreadsheet or a long list: use the import
+
+A file (CSV or Excel), or more than about 50 rows, goes through Lynqu's
+spreadsheet import instead of one `create-lead` per person. It matches every row
+against the org's records before writing anything, shows what would change, and
+a commit can be undone for 24 hours. It needs the lead import permission
+(managers and admins by default); without it, use Steps 1 to 5 below.
+
+1. **`start-import`** with the file (`file_base64` + `file_name`) or the pasted
+   rows (`text`, header row first). Show the user the proposed column targets
+   and plan in plain words, and fix what is wrong with them: destination
+   pipeline and stage (Step 3 applies), a batch tag in the plan defaults so the
+   cohort is easy to find later. **`update-import-structure`** when the header
+   row or the table edges were read wrong.
+2. **`stage-import`**, then **`get-import`** until `status` is `staged`. Report
+   the counts: *"48 rows: 38 new, 6 already in Lynqu, 3 ambiguous, 1 invalid."*
+3. **`list-import-rows`** with `status` ambiguous, invalid and conflict. Same
+   rule as Step 2: never guess on a fuzzy match. Show the candidates side by
+   side, ask once for the whole group, then **`decide-import-row`** per answer.
+4. **`commit-import`** only after the user's yes on the final counts, then
+   **`get-import`** until `committed`. Leads from an import arrive quietly: no
+   follow-ups, sequences or automation start for them.
+5. Find the new leads with **`list-leads`** (`created_from` = the commit time)
+   and carry on with Step 5 (campaign, event, tasks). A batch that went wrong is
+   **`undo-import`** within 24 hours, after a yes; a staged import the user
+   abandons is **`discard-import`**.
+
 ## Step 1: Normalize the input
 
 Parse into structured fields: first name, last name, company, role, email, phone,

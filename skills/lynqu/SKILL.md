@@ -106,7 +106,7 @@ generic command list is the least useful possible response to "what can you do".
 | `/lynqu contacts <company>` | `lynqu-contacts` | Buying committee → contacts, participants, primary |
 | `/lynqu icp` | `lynqu-icp` | ICP mined from won leads → lead scoring rules |
 | `/lynqu competitors <company>` | `lynqu-competitors` | Battlecard → objection notes on the lead |
-| `/lynqu capture <list>` | `lynqu-lead-capture` | Deduped, routed, tagged leads |
+| `/lynqu capture <list \| file>` | `lynqu-lead-capture` | Deduped, routed, tagged leads (a spreadsheet goes through the import, with a 24-hour undo) |
 | `/lynqu outreach <lead>` | `lynqu-outreach` | Cold sequence → follow-up template, sent on approval |
 | `/lynqu followup <lead>` | `lynqu-sales-followup` | Post-meeting nurture → sends + contact points |
 | `/lynqu prep <booking\|lead>` | `lynqu-prep` | Meeting brief → agenda, notes, next-step task |

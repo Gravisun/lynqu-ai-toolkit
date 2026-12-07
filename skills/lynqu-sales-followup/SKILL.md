@@ -149,10 +149,22 @@ follow-up trigger, not a stack of tasks. **`create-followup-trigger`**:
 leads, and `overrides_trigger_id` makes it their version of a team one. An
 enabled trigger needs the org's postal address on file, so create it with
 `enabled: false` when that is missing and say who adds the address.
-**`update-followup-trigger`** edits one field at a time; pausing, resuming and
-deleting stay in the app. A sequence sends mail nobody reviews one by one, so
-show the whole thing (condition, every step with its template and delay, the
-audience) and get a yes before creating or enabling it.
+**`update-followup-trigger`** edits one field at a time. A sequence sends mail
+nobody reviews one by one, so show the whole thing (condition, every step with
+its template and delay, the audience) and get a yes before creating or enabling
+it. Before switching one on, **`test-followup-trigger`** against two or three
+real leads: it sends nothing and says whether each would get the emails, when,
+and if not, why (`blocked_reason`). Show that preview with the ask.
+
+**Running sequences.** **`list-followup-triggers`** and
+**`get-followup-trigger`** show what is live, paused or off.
+**`update-followup-trigger-status`** pauses (`paused`) or resumes (`active`) a
+whole sequence; pausing cancels its waiting emails as they come due, and
+resuming does not bring them back, so say that with the ask.
+**`delete-followup-trigger`** removes one for good. **`get-followup-template`**
+reads a template in full, **`update-followup-template`** changes the text every
+sequence using it sends from then on, and **`delete-followup-template`** is
+refused while a sequence still sends it. Each of these writes needs a yes.
 
 ## Step 5: Cohorts and segments
 

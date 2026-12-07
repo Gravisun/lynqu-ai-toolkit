@@ -6,7 +6,7 @@ server's registered tools. When in doubt, ask the server itself: the
 calls to run, and **`explain-feature`** says what any Lynqu feature is and
 whether you can use it.
 
-- **Organization server** (`/mcp/v2`): all categories below, **171 tools**.
+- **Organization server** (`/mcp/v2`): all categories below, **197 tools**.
 - **Personal server** (`/mcp/me`): 10 user-scoped tools, no role gate:
   `how-can-you-help-me`, `explain-feature`, `list-cards`, `get-card`, `create-card`, `update-card`, `get-card-stats`, `get-dashboard-summary`, `get-profile`, `who-am-i`.
 
@@ -94,6 +94,27 @@ Add-on-gated tools are labelled; calling one without the add-on returns an
 | `merge-leads` ✍️ | employee | Merge a duplicate pair (the winner takes the loser's notes, documents, tasks and activity; the loser is soft-deleted) or dismiss it. Needs edit rights on both leads. Cannot be undone. |
 | `list-lead-views` | employee | Saved lead views visible to you: your own plus the team's shared ones, with their filter config. |
 
+## Spreadsheet Import
+
+The same import as the Import button in the app: leads, deals, contacts or
+companies from any CSV or Excel layout, with no fixed column order. Lynqu finds
+the table and proposes where each column goes, every row is matched against your
+records before anything is written, and a commit can be undone for 24 hours. An
+import is visible only to the member who started it. Leads it creates arrive
+quietly: no follow-ups, sequences or automation start for them.
+
+| Tool | Role | What it does |
+| --- | --- | --- |
+| `start-import` ✍️ | manager · `leads.csv` | Upload a file (`file_base64` + `file_name`: csv, tsv, txt, xlsx, xlsm, ods or xls, up to 10 MB) or pasted `text`, header row first. `context` is leads (default: people, companies and deals), deals, contacts or accounts. Returns each sheet's columns with a proposed `target`, and the proposed `plan`. Writes nothing to the CRM. |
+| `get-import` | manager · `leads.csv` | An import's `status` (draft, staging, staged, committing, committed, failed, undone), progress while a step runs, counts per record kind (new, existing, ambiguous, invalid; created and updated after the commit), warnings and the undo window. |
+| `update-import-structure` ✍️ | manager · `leads.csv` | Re-read the sheets of a draft import with corrections, when a header row, a table edge or a sheet's role (data, lookup, empty) was read wrong. |
+| `stage-import` ✍️ | manager · `leads.csv` | Save the plan, corrected where it is wrong, and read and match every row in the background. Nothing is written yet. Staging again replaces the staged rows and every decision taken on them. |
+| `list-import-rows` | manager · `leads.csv` | Staged rows, 50 per page: per record kind a match `status` and coarse `reason`, the matched record, an ambiguous row's `candidates`, notes and blocking issues, the field `changes` an existing record would get (update, kept, conflict) and the row's `decision`. Filter by `status` and `kind`. |
+| `decide-import-row` ✍️ | manager · `leads.csv` | Set one row's decision: `create`, `link` (with a `subject` copied from the row's candidates) or `skip`. Ambiguous rows and rows with a blocking issue start as skip. A row that matched a record you cannot see can only be skipped. |
+| `commit-import` ✍️ | manager · `leads.csv` | Write every row decided create or link, in the background, after checking the plan again. A run that fails part way keeps what it wrote, and committing again writes the rest. |
+| `undo-import` ✍️ | manager · `leads.csv` | Undo a committed import within 24 hours: what it created is removed and the fields it filled are restored. Anything the team has worked on since (a note, a task, a call, a new deal) is kept. |
+| `discard-import` ✍️ | manager · `leads.csv` | Delete an import that was never committed, with its file and staged rows. Nothing in the CRM changes. |
+
 ## Segments
 
 A segment is a named, ordered lead filter (market, capture source, campaign,
@@ -110,6 +131,7 @@ per org.
 | `create-segment` ✍️ | manager · `leads.manage` | Create a segment from a `definition` (keys are AND-ed, lists OR-ed): capture method, source, origin, status, temperature, campaign, event, stage, tags, country, locale, industry, size band, UTM, capture dates, pipeline, stage rule, placement, score range and up to 5 custom-field tests. |
 | `update-segment` ✍️ | manager · `leads.manage` | Rename, recolor or redefine a segment. A new `definition` REPLACES the old one; sequences, rules and variants scoped to it follow from their next evaluation, and sends already made keep the segment they were counted in. |
 | `delete-segment` ✍️ | manager · `leads.manage` | Delete a segment for good. Refused while a live sequence, automation rule or template variant is scoped to it (the refusal names them), so no audience is silently widened to every lead. |
+| `reorder-segments` ✍️ | manager · `leads.manage` | Set the order of the segments. Reports place each lead in the FIRST segment it matches, so a narrower segment belongs above a broader one. `order` must list every segment id exactly once; a partial list is refused, because it would move leads between report rows. |
 | `get-segment-performance` | manager · `analytics.view` | Segments side by side over 30, 90 or 365 days: leads captured, deals won, win rate, won and open value, median hours to first response, emails sent, reply rate, meetings booked. Ranked by win rate once a segment has 20 decided deals; emails to a since-deleted segment land on one `segment:former` row. Needs the Analytics add-on. |
 
 ## Pipelines
@@ -138,6 +160,13 @@ per org.
 | `update-campaign-goal` ✍️ | manager · `campaigns.manage` | Update a goal's editable fields. `metric_key` is fixed after creation. |
 | `delete-campaign-goal` ✍️ | manager · `campaigns.manage` | Delete a goal and its progress tracking. Irreversible. |
 | `manage-campaign-booking-service` ✍️ | employee | View or set the one booking service (duration and type) that sizes bookings taken through a campaign. Setting it needs edit rights on the campaign. |
+| `list-campaign-expenses` | employee | A campaign's expenses, the spend side of its cost per lead, ROI and profit, with their total in the campaign's currency, newest first. Any member who can view the campaign. |
+| `manage-campaign-expense` ✍️ | manager · `campaigns.manage` | Add, change or remove an expense (`action`: create, update, delete). Create needs `kind`, `title`, `amount` and `incurred_at`. |
+| `list-tracking-links` | employee | A campaign's tracking links (a destination URL carrying UTM values, one per ad, post or printed QR) with the leads, won deals and won value each produced, and the campaign's leads by channel. Views are counted only for the campaign's own capture form. |
+| `create-tracking-link` ✍️ | manager · `campaigns.manage` | Create a tracking link to the campaign's capture form, or to an https page on your own site that holds the Lynqu form. A `preset` fills the usual UTM values for meta_ads, google_ads, linkedin_ads, newsletter, organic_social or print_qr; without one, `utm_source` is required. The link never redirects through Lynqu. |
+| `list-inbound-sources` | manager · `campaigns.manage` | The lead sources that deliver leads with no API key (website forms, Google and Meta lead forms): kind, campaign, whether a delivery becomes a lead at once or waits in the Contact Inbox, how many arrived, the last one and the last error. Delivery addresses and keys are never returned. |
+| `get-campaign-games` | employee | A campaign's Game Mode: on or off, which booth games show, and their tuning. `playable_games` is what the public game page serves right now (empty without the Campaign Games add-on). |
+| `update-campaign-games` ✍️ | manager · `campaigns.manage` | Switch Game Mode on or off, choose the games (`design_card`, `memory_match`, `lead_or_not`, `lead_detective`, `catch_the_opportunity`, `stack_the_deck`) and tune capture, prize, leaderboard, difficulty and player emails. Only what you pass changes. Switching it on needs the Campaign Games add-on. |
 
 ## Events
 
@@ -210,10 +239,18 @@ per org.
 | Tool | Role | What it does |
 | --- | --- | --- |
 | `list-followup-templates` | employee | Templates you can see: team templates, your personal ones and AI employees' proposals, with owner, lock and override fields. `scope`: all, team, mine, or `member:{id}` for a teammate you may view. |
+| `get-followup-template` | employee | One template in full: name, subject, the body HTML as saved with its `{{ tokens }}`, ownership (personal, override, locked, proposal, variant) and `used_by_count`, how many sequences send it. |
 | `create-followup-template` ✍️ | employee | Create a template. `scope: mine` (any member, unless an admin switched personal templates off) is used only on your own leads; with `overrides_template_id` it replaces that team template on your leads unless the team one is locked. `scope: team` needs `follow_ups.manage`. |
+| `update-followup-template` ✍️ | employee | Edit a template in place: `template_id` and only the fields to change. `body_html_raw` replaces the whole body. Sequences, rules and campaigns send the new text from then on; sent emails keep theirs. A team template needs `follow_ups.manage`, a personal one belongs to its owner, and an AI proposal cannot be edited (adopt it in the app). `is_locked` locks a team template against members' own versions. |
+| `delete-followup-template` ✍️ | employee | Archive a template. Sent emails stay in the outbox and in performance. Refused while a sequence still sends it at any step. A team template or an AI proposal needs `follow_ups.manage`; a personal one belongs to its owner. |
 | `send-followup-now` ✍️ | employee | Send one template to one lead you can edit. Only team templates and your own personal ones are accepted, never an AI proposal. The server can still cancel the send at dispatch (opt-out, a recent reply, a booked meeting, a closed or paused lead). The same lead and template are refused within 10 minutes. |
 | `create-followup-trigger` ✍️ | employee | Create a sequence: a trigger that fires when a lead reaches a stage (`stage_to_id`), crosses a score (`score_threshold`, `score_direction`) or matches a sandboxed `predicate_text`, then sends `template_id` after `delay_minutes` and up to 5 more `steps`. `cooldown_days` re-arms it per lead; `event_id` and `segment_id` scope it. `enabled` needs the org's postal address on file, so pass `enabled: false` to draft one before that. `scope: team` needs `follow_ups.manage`; `scope: mine` is your own sequence for your own leads (capped per member), and `overrides_trigger_id` makes it your version of a team one. `is_locked` stops members making their own. |
-| `update-followup-trigger` ✍️ | employee | Edit a sequence: pass `trigger_id` and only the fields to change (same shape as create; `steps: null` drops the extra steps). A team trigger needs `follow_ups.manage`; a personal one belongs to its owner. Pausing, resuming and deleting stay in the app. |
+| `update-followup-trigger` ✍️ | employee | Edit a sequence: pass `trigger_id` and only the fields to change (same shape as create; `steps: null` drops the extra steps). A team trigger needs `follow_ups.manage`; a personal one belongs to its owner. |
+| `list-followup-triggers` | employee | Sequences, newest first, including paused and disabled ones: condition, first email and steps, cooldown, event and segment scope, state and ownership. |
+| `get-followup-trigger` | employee | One sequence in full: its condition, every step in order with the template's name, subject and delay, cooldown, scope, state and ownership. |
+| `test-followup-trigger` | employee | Dry-run a sequence against one lead: whether it would fire, the `blocked_reason` when it would not (not in the segment, a personal override, no email address, already fired, cooldown, opted out, replied recently, a booking exists, the lead is closed, the sequence is off and others), the tokens a held send still waits for, and each step's template and send time. Nothing is sent or saved, so it works on a sequence that is off or paused. |
+| `update-followup-trigger-status` ✍️ | employee | Pause (`paused`) or resume (`active`) a sequence. Pausing cancels each waiting email when it comes due, and resuming does not bring those back. A team sequence needs `follow_ups.manage`; a personal one belongs to its owner. |
+| `delete-followup-trigger` ✍️ | employee | Delete a sequence. Emails still waiting are cancelled when they come due; sent ones stay in the outbox and in performance. Same ownership rule as pausing. |
 | `get-followup-performance` | employee | Sent, delivered, opened, clicked, replied, booked and won, with rates, grouped by template, sequence, step, member or AI employee. Reply rate ranks a row once it has 20 delivered; `replies_tracked: false` means replies are not being collected. `scope` is `me` by default; team and member need manager or admin. |
 | `list-outbox` | employee | Emails the org sent (follow-ups, ticket, booking and quote mail) with delivery status and engagement, plus the replies that came back (`source: reply`). `scope` is `mine` by default; member, all, agents and agent need manager or admin. No message bodies. |
 
@@ -352,6 +389,7 @@ reason, never as done. Rules never trigger other rules.
 | `get-card-stats` | employee | Views, shares and saves for one card, daily, over the last 30 days by default. |
 | `get-dashboard-summary` | employee | Your headline numbers: cards, views, shares, saves, network size and org lead stats. |
 | `get-forecast` | manager · `analytics.view` | Weighted forecast by expected close month and forecast category, in the org currency. |
+| `get-analytics-summary` | manager · `analytics.view` | Organization totals over a date range (the last 30 days by default): leads captured, card views, contact saves and meetings booked, each beside the same figure for the period before. Totals only. Needs the Analytics add-on or an Event Pass. |
 
 ## Dashboards (Analytics add-on)
 
@@ -409,13 +447,16 @@ primes the assistant with how Lynqu works.
   validated and audit-logged server-side.
 - **Destructive tools say so.** `delete-*` and `merge-*` tools cannot be undone
   from the assistant. Skills in this repo always confirm with you before calling
-  one.
+  one. A spreadsheet import is the one bulk write with an undo: `undo-import`
+  reverses a commit for 24 hours.
 - **Personal follow-ups.** A member's personal version of a team template or
   sequence replaces the team one on that member's own leads, unless an admin
   locked it. The substitution happens when an automated email is sent; a manual
   `send-followup-now` sends exactly the template you picked. Sequences are
-  created and edited with `create-followup-trigger` and
-  `update-followup-trigger`; pausing, resuming or deleting one stays in the app.
+  created, edited, paused and deleted with `create-followup-trigger`,
+  `update-followup-trigger`, `update-followup-trigger-status` and
+  `delete-followup-trigger`; `test-followup-trigger` shows what one lead would
+  get, and when, before you switch one on.
 - **Replies.** When reply tracking is on, a human reply (not an auto-reply)
   stops the lead's scheduled automated follow-ups, lands on the lead's timeline
   and in `list-outbox`, and is forwarded to the person the email went out as.
@@ -423,5 +464,4 @@ primes the assistant with how Lynqu works.
   `get-followup-performance` reports which through `replies_tracked`.
 - **Things with no tool on purpose**: sending, accepting or declining a quote;
   validating a ticket at the door; running an AI Studio recipe; picking up a
-  handoff; an AI employee's guardrail settings; pausing or deleting a sequence.
-  Those stay in the app.
+  handoff; an AI employee's guardrail settings. Those stay in the app.
