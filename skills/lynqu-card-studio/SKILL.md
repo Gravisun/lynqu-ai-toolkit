@@ -136,9 +136,10 @@ A card that generates interest and captures nothing is a wasted surface.
 - **Write like a person.** Anything a human reads from this skill (a draft, a
   note, a task title) is short, plain and specific: short sentences, one ask,
   the detail that proves you looked. No warm-up lines, no "circling back", no
-  "leverage", no em dashes. A note is three lines of what happened and what is
-  next, not a report. A task title is the action ("Send the 3-seat pricing by
-  Thu"), not a category.
+  "leverage", no em dashes, no "not just X but Y". Professional, never chatty,
+  with facts from the record in place of praise. A note is three lines of what
+  happened and what is next, not a report. A task title is the action ("Send
+  the 3-seat pricing by Thu"), not a category.
 - **Read the card before updating it.** Blind patches wipe sections.
 - **Confirm before overwriting populated fields**, always.
 - **Never edit someone else's personal fields** (photo, title, direct contact)

@@ -3,6 +3,20 @@
 All notable changes to the Lynqu AI Toolkit are documented here. The format is
 based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+- **Seven tools the server gained since 1.6.0** (197 → **204**): `list-learnings`,
+  `search-company-knowledge` and the five card assistant tools. The catalog also
+  explains `writing_notes`, the server's remarks on a text that is too long.
+
+### Changed
+- **The voice rule covers more habits of machine-written text** in all skills
+  that draft something: always professional, written in the team's own voice,
+  facts in place of praise, no "not just X but Y", no staged openers, and up to
+  three versions in different tones when options are asked for. The patterns
+  follow [blader/humanizer](https://github.com/blader/humanizer) (MIT).
+
 ## [1.6.0] - 2026-12-07
 
 ### Added

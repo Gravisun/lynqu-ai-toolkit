@@ -148,6 +148,21 @@ as something a colleague typed, not something a tool produced?
   circling back", "touching base", "leverage", "synergy", "delve",
   "streamline". No em dashes, no exclamation marks, no bullet lists inside an
   email.
+- **Professional, always.** Polite, calm and correct. Human does not mean
+  chatty: no slang, no jokes, no forced familiarity.
+- **In this team's voice.** Read two or three of their own templates first
+  (`list-followup-templates`, `get-followup-template`) and the tone in
+  `get-sales-brief`. Take over the greeting, the length and the choice of
+  words. Never take over facts from an example.
+- **Say it, do not stage it.** No "it's not just X, it's Y", no "here's the
+  thing", no list of three to sound complete, no last line that repeats the
+  message, no praise where a fact belongs.
+- **Keep the facts exact.** Names, dates, numbers and "may" or "will" stay as
+  the record has them. When there is no fact to use, write less.
+- **Two or three versions when asked for options**, different in tone (warm,
+  formal, short), each one ready to send.
+- **Read it once more before showing it.** One ordinary word proves nothing;
+  two of these habits in one text mean it needs another pass.
 - **Subject lines under 40 characters**, said the way you would say it out
   loud.
 - **Notes read like the rep's shorthand**: what they said, what we owe, what is

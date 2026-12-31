@@ -165,9 +165,10 @@ Parsed {n} · created {n} · matched to existing {n} · needs a decision {n}
 - **Write like a person.** Anything a human reads from this skill (a draft, a
   note, a task title) is short, plain and specific: short sentences, one ask,
   the detail that proves you looked. No warm-up lines, no "circling back", no
-  "leverage", no em dashes. A note is three lines of what happened and what is
-  next, not a report. A task title is the action ("Send the 3-seat pricing by
-  Thu"), not a category.
+  "leverage", no em dashes, no "not just X but Y". Professional, never chatty,
+  with facts from the record in place of praise. A note is three lines of what
+  happened and what is next, not a report. A task title is the action ("Send
+  the 3-seat pricing by Thu"), not a category.
 - **Dedupe is non-negotiable.** Always search before create, per person.
 - **Never fabricate a field.** Missing email is blank, not a guess. A wrong email
   in a captured list gets emailed, bounces, and damages the sending domain.
