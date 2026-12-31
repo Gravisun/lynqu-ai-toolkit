@@ -3,12 +3,14 @@
 All notable changes to the Lynqu AI Toolkit are documented here. The format is
 based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [1.7.0] - 2026-12-31
 
 ### Added
 - **Seven tools the server gained since 1.6.0** (197 → **204**): `list-learnings`,
   `search-company-knowledge` and the five card assistant tools. The catalog also
   explains `writing_notes`, the server's remarks on a text that is too long.
+  `list-learnings`, `search-company-knowledge` and `writing_notes` reach your
+  workspace with the next Lynqu server update; no skill depends on them.
 
 ### Changed
 - **The voice rule covers more habits of machine-written text** in all skills
