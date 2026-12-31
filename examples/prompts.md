@@ -86,6 +86,10 @@ shows the whole thing and waits for a yes.
 Every skill already writes like that. Drafts are 40 to 90 words, notes are
 three lines, and nothing a template would say gets through.
 
+> "Give me three versions of the holiday email: warm, formal and short. Use the tone of our own templates."
+
+You get three finished texts to choose from, not advice about writing one.
+
 ## Event blitz → `lynqu-event-blitz`
 
 > "We have a booth at SaaStr next week. Set up the campaign and event in Lynqu,

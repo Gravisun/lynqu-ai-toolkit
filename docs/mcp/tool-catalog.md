@@ -6,7 +6,7 @@ server's registered tools. When in doubt, ask the server itself: the
 calls to run, and **`explain-feature`** says what any Lynqu feature is and
 whether you can use it.
 
-- **Organization server** (`/mcp/v2`): all categories below, **197 tools**.
+- **Organization server** (`/mcp/v2`): all categories below, **204 tools**.
 - **Personal server** (`/mcp/me`): 10 user-scoped tools, no role gate:
   `how-can-you-help-me`, `explain-feature`, `list-cards`, `get-card`, `create-card`, `update-card`, `get-card-stats`, `get-dashboard-summary`, `get-profile`, `who-am-i`.
 
@@ -336,6 +336,13 @@ reason, never as done. Rules never trigger other rules.
 | `decide-agent-approval` ✍️ | admin · `agents.manage` | Approve (executes now) or reject (with a reason code) ONE parked agent action. No batch form; editing an action before approving happens in the app. |
 | `list-handoffs` | employee | Work AI employees handed back to people, with the reason and the brief they wrote. `scope` is `mine` by default; member and all need manager or admin. Picking up and resolving happen in the app. |
 | `get-sales-brief` | employee | The org's confirmed sales brief the AI employees write from: audience, offer, fit profile, booking link, current offer and sign-off. `status` is `none` until an admin confirms one, and `stale` when the website or industry changed since. |
+| `list-learnings` | employee | What the workspace has learned from its own results: which customers win, which texts get replies, why deals are lost. Each finding carries its numbers and says when it is not proven yet. |
+| `search-company-knowledge` | employee | Search what the company has written about itself (products, prices, answers) for a question. Returns the passages and where they come from. |
+| `get-card-assistant` | employee · `agents.manage` | The assistant that answers visitors on the team's cards: its settings, what it knows and the cards it is on. |
+| `update-card-assistant` ✍️ | employee · `agents.manage` | Change the card assistant's name, tone, greeting and rules. |
+| `update-card-assistant-status` ✍️ | employee · `agents.manage` | Switch the card assistant on or off. |
+| `manage-card-assistant-knowledge` ✍️ | employee · `agents.manage` | Add, change or remove what the card assistant may answer from. |
+| `set-card-assistant-on-card` ✍️ | employee | Put the card assistant on one card, or take it off. |
 
 ## Departments
 
@@ -465,3 +472,9 @@ primes the assistant with how Lynqu works.
 - **Things with no tool on purpose**: sending, accepting or declining a quote;
   validating a ticket at the door; running an AI Studio recipe; picking up a
   handoff; an AI employee's guardrail settings. Those stay in the app.
+
+## Notes about a text
+
+`create-followup-template`, `update-followup-template`, `add-lead-note`, `update-lead-note` and `propose-booking`
+save the text as given. When it is too long or uses stock phrases, the answer carries `writing_notes`: say so to
+the person and offer the shorter version.
